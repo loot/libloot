@@ -325,7 +325,10 @@ impl Game {
     ///
     /// Loading plugins clears the condition cache in this game's database
     /// object.
-    pub fn load_plugins(&mut self, plugin_paths: &[&Path]) -> Result<(), LoadPluginsError> {
+    pub fn load_plugins<P: AsRef<Path> + Sync>(
+        &mut self,
+        plugin_paths: &[P],
+    ) -> Result<(), LoadPluginsError> {
         let mut plugins = self.load_plugins_common(plugin_paths, LoadScope::WholePlugin)?;
 
         if matches!(
@@ -368,7 +371,10 @@ impl Game {
     ///
     /// Loading plugins clears the condition cache in this game's database
     /// object.
-    pub fn load_plugin_headers(&mut self, plugin_paths: &[&Path]) -> Result<(), LoadPluginsError> {
+    pub fn load_plugin_headers<P: AsRef<Path> + Sync>(
+        &mut self,
+        plugin_paths: &[P],
+    ) -> Result<(), LoadPluginsError> {
         let plugins = self.load_plugins_common(plugin_paths, LoadScope::HeaderOnly)?;
 
         self.store_plugins(plugins)?;
@@ -376,9 +382,9 @@ impl Game {
         Ok(())
     }
 
-    fn load_plugins_common(
+    fn load_plugins_common<P: AsRef<Path> + Sync>(
         &mut self,
-        plugin_paths: &[&Path],
+        plugin_paths: &[P],
         load_scope: LoadScope,
     ) -> Result<Vec<Plugin>, LoadPluginsError> {
         let data_path = data_path(self.base_type, &self.install_path);
@@ -395,7 +401,13 @@ impl Game {
         let plugins: Vec<_> = plugin_paths
             .par_iter()
             .filter_map(|path| {
-                try_load_plugin(&data_path, path, self.base_type, &self.cache, load_scope)
+                try_load_plugin(
+                    &data_path,
+                    path.as_ref(),
+                    self.base_type,
+                    &self.cache,
+                    load_scope,
+                )
             })
             .collect();
 
@@ -579,26 +591,26 @@ fn new_condition_evaluator_state(
     condition_evaluator_state
 }
 
-fn validate_plugin_paths(
+fn validate_plugin_paths<P: AsRef<Path> + Sync>(
     game_type: GameType,
     data_path: &Path,
-    plugin_paths: &[&Path],
+    plugin_paths: &[P],
 ) -> Result<(), PluginValidationError> {
     // Check that all plugin filenames are unique.
     let mut set = HashSet::new();
     for path in plugin_paths {
-        let filename = match path.file_name() {
+        let filename = match path.as_ref().file_name() {
             Some(f) => f.to_string_lossy(),
             None => {
                 return Err(PluginValidationError::invalid(
-                    path.into(),
+                    path.as_ref().into(),
                     InvalidFilenameReason::Empty,
                 ));
             }
         };
         if !set.insert(Filename::new(filename.to_string())) {
             return Err(PluginValidationError::invalid(
-                path.into(),
+                path.as_ref().into(),
                 InvalidFilenameReason::NonUnique,
             ));
         }
@@ -607,8 +619,8 @@ fn validate_plugin_paths(
     plugin_paths
         .par_iter()
         .map(|path| {
-            validate_plugin_file_extension(game_type, path).and_then(|()| {
-                let resolved_path = resolve_plugin_path(game_type, data_path, path);
+            validate_plugin_file_extension(game_type, path.as_ref()).and_then(|()| {
+                let resolved_path = resolve_plugin_path(game_type, data_path, path.as_ref());
                 validate_plugin_header(game_type, &resolved_path)
             })
         })
@@ -1788,7 +1800,7 @@ mod tests {
                 ])
                 .unwrap();
 
-                game.load_plugins_common(&[], LoadScope::HeaderOnly)
+                game.load_plugins_common::<&str>(&[], LoadScope::HeaderOnly)
                     .unwrap();
 
                 assert_eq!(HashSet::from([path1, path2]), game.cache.archive_paths);
@@ -1807,9 +1819,9 @@ mod tests {
 
                 std::fs::File::create(fixture.data_path().join("Blank.bsa")).unwrap();
 
-                game.load_plugins_common(&[], LoadScope::HeaderOnly)
+                game.load_plugins_common::<&str>(&[], LoadScope::HeaderOnly)
                     .unwrap();
-                game.load_plugins_common(&[], LoadScope::HeaderOnly)
+                game.load_plugins_common::<&str>(&[], LoadScope::HeaderOnly)
                     .unwrap();
 
                 assert_eq!(1, game.cache.archive_paths.len());
@@ -1831,7 +1843,10 @@ mod tests {
                     "\u{2551}\u{00BB}\u{00C1}\u{2510}\u{2557}\u{00FE}\u{00C3}\u{00CE}.txt";
                 std::fs::File::create(fixture.data_path().join(filename)).unwrap();
 
-                assert!(game.load_plugins_common(&[], LoadScope::HeaderOnly).is_ok());
+                assert!(
+                    game.load_plugins_common::<&str>(&[], LoadScope::HeaderOnly)
+                        .is_ok()
+                );
             }
 
             #[test]
@@ -2111,7 +2126,7 @@ mod tests {
                     }
                 });
                 s.spawn(|| {
-                    game.load_plugins(&[]).unwrap();
+                    game.load_plugins::<&str>(&[]).unwrap();
                 });
             });
         }

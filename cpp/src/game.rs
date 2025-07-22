@@ -104,10 +104,6 @@ fn path_to_string(path: &Path) -> Result<String, VerboseError> {
         .map_err(Into::into)
 }
 
-fn strings_to_paths<'a>(paths: &'a [&'a str]) -> Vec<&'a Path> {
-    paths.iter().map(Path::new).collect()
-}
-
 impl Game {
     pub fn game_type(&self) -> Result<GameType, VerboseError> {
         self.0.game_type().try_into().map_err(Into::into)
@@ -138,15 +134,11 @@ impl Game {
     }
 
     pub fn load_plugins(&mut self, plugin_paths: &[&str]) -> Result<(), VerboseError> {
-        self.0
-            .load_plugins(&strings_to_paths(plugin_paths))
-            .map_err(Into::into)
+        self.0.load_plugins(plugin_paths).map_err(Into::into)
     }
 
     pub fn load_plugin_headers(&mut self, plugin_paths: &[&str]) -> Result<(), VerboseError> {
-        self.0
-            .load_plugin_headers(&strings_to_paths(plugin_paths))
-            .map_err(Into::into)
+        self.0.load_plugin_headers(plugin_paths).map_err(Into::into)
     }
 
     pub fn plugin(&self, plugin_name: &str) -> Box<OptionalPlugin> {

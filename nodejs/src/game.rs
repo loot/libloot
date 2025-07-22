@@ -121,13 +121,13 @@ impl Game {
 
     #[napi]
     pub fn load_plugins(&mut self, plugin_paths: Vec<String>) -> Result<(), VerboseError> {
-        self.0.load_plugins(&as_paths(&plugin_paths))?;
+        self.0.load_plugins(&plugin_paths)?;
         Ok(())
     }
 
     #[napi]
     pub fn load_plugin_headers(&mut self, plugin_paths: Vec<String>) -> Result<(), VerboseError> {
-        self.0.load_plugin_headers(&as_paths(&plugin_paths))?;
+        self.0.load_plugin_headers(&plugin_paths)?;
         Ok(())
     }
 
@@ -189,10 +189,6 @@ impl Game {
         self.0.set_load_order(&as_strs(&load_order))?;
         Ok(())
     }
-}
-
-fn as_paths(pathbufs: &[String]) -> Vec<&Path> {
-    pathbufs.iter().map(Path::new).collect()
 }
 
 fn as_strs(strings: &[String]) -> Vec<&str> {
