@@ -332,6 +332,16 @@ who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 delta = "0.0.6 -> 0.2.2"
 
+[[audits.saphyr]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "0.2.2 -> 0.3.4"
+
+[[audits.saphyr]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "0.3.4 -> 0.4.1"
+
 [[audits.saphyr-parser]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
@@ -341,6 +351,16 @@ delta = "0.0.6 -> 0.2.1"
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 delta = "0.2.1 -> 0.2.2"
+
+[[audits.saphyr-parser]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "0.2.2 -> 0.3.4"
+
+[[audits.saphyr-parser]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "0.3.4 -> 0.4.1"
 
 [[audits.scratch]]
 who = "Oliver Hamlet <git@ortham.net>"
