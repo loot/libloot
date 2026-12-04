@@ -8,9 +8,9 @@ edition.workspace = true
 license = "MIT"
 
 [dependencies]
-proc-macro2 = "1.0.83"
-quote = "1.0.35"
-syn = { version = ">= 1.0.0, < 4", features = ["full"] }
+proc-macro2 = { version = "1.0.83", default-features = false }
+quote = { version = "1.0.35", default-features = false }
+syn = { version = ">= 1.0.0, < 4", default-features = false, features = ["parsing", "printing", "proc-macro", "full"] }
 
 [lib]
 proc-macro = true

@@ -197,12 +197,6 @@ criteria = "safe-to-deploy"
 version = "0.25.1"
 criteria = "safe-to-deploy"
 
-[[exemptions.r-efi]]
-version = "6.0.0"
-criteria = "safe-to-run"
-suggest = false
-notes = "At time of review this was only built if targeting UEFI, which is not an intended target."
-
 [[exemptions.redox_users]]
 version = "0.5.0"
 criteria = "safe-to-deploy"
