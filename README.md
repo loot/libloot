@@ -69,7 +69,7 @@ Before running the tests, first extract the [testing-plugins](https://github.com
 To do that using `curl` and `tar` in a POSIX shell:
 
 ```sh
-curl -sSfL https://github.com/Ortham/testing-plugins/archive/refs/tags/1.6.2.tar.gz | tar -xz --strip=1 --one-top-level=testing-plugins
+curl --proto '=https' --tlsv1.3 -sSfL https://github.com/Ortham/testing-plugins/archive/refs/tags/1.6.2.tar.gz | tar -xz --strip=1 --one-top-level=testing-plugins
 ```
 
 To do that in PowerShell:

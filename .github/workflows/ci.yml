@@ -129,7 +129,7 @@ jobs:
         shell: bash
         run: |
           host=$(rustc -vV | grep '^host:' | cut -d' ' -f2)
-          curl --proto '=https' --tlsv1.2 -fsSLO "https://github.com/taiki-e/cargo-llvm-cov/releases/download/$CARGO_LLVM_COV_VERSION/cargo-llvm-cov-$host.tar.gz"
+          curl --proto '=https' --tlsv1.3 -fsSLO "https://github.com/taiki-e/cargo-llvm-cov/releases/download/$CARGO_LLVM_COV_VERSION/cargo-llvm-cov-$host.tar.gz"
 
           if [[ "${{ runner.os }}" == "Windows" ]]
           then
@@ -260,7 +260,7 @@ jobs:
       - name: Install packages for building docs (Windows)
         working-directory: docs
         run: |
-          curl -sSfLO https://github.com/doxygen/doxygen/releases/download/Release_1_13_2/doxygen-1.13.2.windows.x64.bin.zip
+          curl --proto '=https' --tlsv1.3 -sSfLO https://github.com/doxygen/doxygen/releases/download/Release_1_13_2/doxygen-1.13.2.windows.x64.bin.zip
 
           $hash = Get-FileHash -Algorithm SHA256 doxygen-1.13.2.windows.x64.bin.zip
           $expectedHash = 'DEDBCF1D05911AFC003989D33194AB95539E2EF4535CC00143B5917C22614406'
