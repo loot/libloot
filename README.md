@@ -26,7 +26,7 @@ The C++ wrapper is available as a prebuilt shared library:
   libloot-<last tag>-<revisions since tag>-g<short revision ID>_<branch>-<platform>.<file extension>
   ```
 
-  GitHub Actions only keeps artifacts for 90 days, and they can only be downloaded when logged into a GitHub account. To mitigate these restrictions, snapshot build artifacts include a GPG signature that can be verified using the public key hosted [here](https://loot.github.io/.well-known/openpgpkey/hu/mj86by43a9hz8y8rbddtx54n3bwuuucg), which means it's possible to re-upload the artifacts elsewhere and still prove their authenticity.
+  GitHub Actions only keeps artifacts for 90 days, and they can only be downloaded when logged into a GitHub account. To mitigate these restrictions, snapshot build artifacts include a [minisign](https://jedisct1.github.io/minisign/) signature that can be verified using the public key hosted at <https://loot.github.io/keys/minisign2.pub>, which means it's possible to re-upload the artifacts elsewhere and still prove their authenticity.
 
 ## Build
 

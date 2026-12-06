@@ -300,14 +300,60 @@ jobs:
 
           echo "filename=libloot-${VERSION}-${PLATFORM}.${EXTENSION}" >> $GITHUB_OUTPUT
 
-      - name: Import GPG key
-        run: echo -n "${{ secrets.GPG_SIGNING_KEY }}" | gpg --import
+      - name: Set up minisign
+        shell: bash
+        working-directory: cpp/build/package
+        run: |
+          MINISIGN_VERSION=2.0.0
+
+          if [[ "${{ runner.os }}" == "Windows" ]]
+          then
+            EXPECTED_HASH=36853768a2b621f8b8366837563e16cdab8425ee94dafd921acb9f364774442a
+            MINISIGN_SUFFIX=win64.zip
+          else
+            EXPECTED_HASH=4bd0249e44dd9859f90da0b01eff8b837b34f3986bc77db35310ad370790e14f
+            MINISIGN_SUFFIX=linux.tar.gz
+          fi
+
+          curl --proto '=https' --tlsv1.3 -sSfLO "https://github.com/jedisct1/minisign/releases/download/${MINISIGN_VERSION}/minisign-${MINISIGN_VERSION}-${MINISIGN_SUFFIX}"
+          sha256sum -c <<< "$EXPECTED_HASH minisign-${MINISIGN_VERSION}-${MINISIGN_SUFFIX}"
+
+          if [[ "${{ runner.os }}" == "Windows" ]]
+          then
+            powershell -command "Expand-Archive minisign-${MINISIGN_VERSION}-${MINISIGN_SUFFIX} ."
+            mv minisign-win64/x86_64/minisign.exe minisign.exe
+          else
+            tar xzf "minisign-${MINISIGN_VERSION}-${MINISIGN_SUFFIX}"
+            mv minisign-linux/x86_64/minisign minisign
+          fi
+        if: github.event_name == 'push'
+
+      - name: Import signing key
+        working-directory: cpp/build/package
+        run: |
+          echo -n "${{ secrets.MINISIGN2_KEY }}" > minisign2.key
+          chmod u=rw minisign2.key
+
+          ./minisign -Rs minisign2.key
+
+          echo "Using signing key:"
+          cat minisign2.pub
+
         if: github.event_name == 'push'
 
       - name: Sign archive
+        shell: bash
         working-directory: cpp/build/package
-        run: gpg --output "${{ steps.archive-name.outputs.filename }}.sig" --detach-sig "${{ steps.archive-name.outputs.filename }}"
+        run: |
+          ./minisign -s minisign2.key -Sm "${{ steps.archive-name.outputs.filename }}"
+
         if: github.event_name == 'push'
+
+      - name: Delete signing key
+        shell: pwsh
+        working-directory: cpp/build/package
+        run: Remove-Item -Force -Path minisign2.key,minisign2.pub
+        if: always()
 
       - name: Upload archive
         uses: actions/upload-artifact@v7
@@ -315,7 +361,7 @@ jobs:
           name: ${{ steps.archive-name.outputs.filename }}
           path: |
             cpp/build/package/${{ steps.archive-name.outputs.filename }}
-            cpp/build/package/${{ steps.archive-name.outputs.filename }}.sig
+            cpp/build/package/${{ steps.archive-name.outputs.filename }}.minisig2
         if: github.event_name == 'push'
 
   python:
