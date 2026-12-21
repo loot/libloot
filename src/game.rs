@@ -441,13 +441,16 @@ impl Game {
     /// The order in which plugins are listed in `plugin_filenames` is used as
     /// their current load order. All given plugins must have been already been
     /// loaded using [`Game::load_plugins`] or [`Game::load_plugin_headers`].
-    pub fn sort_plugins(&self, plugin_names: &[&str]) -> Result<Vec<String>, SortPluginsError> {
+    pub fn sort_plugins<S: AsRef<str>>(
+        &self,
+        plugin_names: &[S],
+    ) -> Result<Vec<String>, SortPluginsError> {
         let plugins = plugin_names
             .iter()
             .map(|n| {
                 self.cache
-                    .plugin(n)
-                    .ok_or_else(|| SortPluginsError::PluginNotLoaded((*n).to_owned()))
+                    .plugin(n.as_ref())
+                    .ok_or_else(|| SortPluginsError::PluginNotLoaded(n.as_ref().to_owned()))
             })
             .collect::<Result<Vec<_>, _>>()?;
 
@@ -462,7 +465,7 @@ impl Game {
         if is_log_enabled(LogLevel::Debug) {
             logging::debug!("Current load order:");
             for plugin_name in plugin_names {
-                logging::debug!("\t{plugin_name}");
+                logging::debug!("\t{}", plugin_name.as_ref());
             }
         }
 
@@ -1975,7 +1978,7 @@ mod tests {
                 )
                 .unwrap();
 
-                assert_eq_empty_string_slice!(game.sort_plugins(&[]).unwrap());
+                assert_eq_empty_string_slice!(game.sort_plugins::<&str>(&[]).unwrap());
             }
 
             #[test]
@@ -1992,6 +1995,25 @@ mod tests {
                 load_all_installed_plugins(&mut game, &fixture);
 
                 let input = &[BLANK_ESP, BLANK_DIFFERENT_ESP];
+                let sorted = game.sort_plugins(input).unwrap();
+
+                assert_eq!(input, sorted.as_slice());
+            }
+
+            #[test]
+            fn should_accept_a_slice_of_owned_strings() {
+                let fixture = Fixture::new(GameType::Oblivion);
+
+                let mut game = Game::with_local_path(
+                    fixture.game_type,
+                    &fixture.game_path,
+                    &fixture.local_path,
+                )
+                .unwrap();
+
+                load_all_installed_plugins(&mut game, &fixture);
+
+                let input = &[BLANK_ESP.to_owned(), BLANK_DIFFERENT_ESP.to_owned()];
                 let sorted = game.sort_plugins(input).unwrap();
 
                 assert_eq!(input, sorted.as_slice());
