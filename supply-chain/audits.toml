@@ -517,7 +517,7 @@ end = "2027-10-18"
 criteria = "safe-to-deploy"
 user-id = 64539 # Kenny Kerr (kennykerr)
 start = "2024-07-17"
-end = "2026-09-28"
+end = "2027-12-27"
 notes = "kennykerr is on the Windows team at Microsoft."
 
 [[trusted.windows-result]]
@@ -531,5 +531,5 @@ notes = "kennykerr is on the Windows team at Microsoft."
 criteria = "safe-to-deploy"
 user-id = 64539 # Kenny Kerr (kennykerr)
 start = "2021-11-15"
-end = "2026-09-28"
+end = "2027-12-27"
 notes = "kennykerr is on the Windows team at Microsoft."

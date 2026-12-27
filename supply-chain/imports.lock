@@ -93,6 +93,13 @@ user-id = 64539
 user-login = "kennykerr"
 user-name = "Kenny Kerr"
 
+[[publisher.windows-link]]
+version = "0.101.0"
+when = "2026-11-30"
+user-id = 64539
+user-login = "kennykerr"
+user-name = "Kenny Kerr"
+
 [[publisher.windows-result]]
 version = "0.4.1"
 when = "2025-10-06"
@@ -103,6 +110,13 @@ user-name = "Kenny Kerr"
 [[publisher.windows-sys]]
 version = "0.61.2"
 when = "2025-10-06"
+user-id = 64539
+user-login = "kennykerr"
+user-name = "Kenny Kerr"
+
+[[publisher.windows-sys]]
+version = "0.101.0"
+when = "2026-11-30"
 user-id = 64539
 user-login = "kennykerr"
 user-name = "Kenny Kerr"
