@@ -282,6 +282,11 @@ who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 delta = "0.12.4 -> 0.13.4"
 
+[[audits.pyo3-log]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+delta = "0.13.4 -> 0.13.5"
+
 [[audits.pyo3-macros]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
