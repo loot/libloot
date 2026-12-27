@@ -1069,14 +1069,8 @@ delta = "1.0.225 -> 1.0.226"
 [[audits.loot.audits.crc32fast]]
 who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
-delta = "1.5.0 -> 1.5.2"
-aggregated-from = "https://raw.githubusercontent.com/loot/loot-condition-interpreter/refs/heads/master/supply-chain/audits.toml"
-
-[[audits.loot.audits.crc32fast]]
-who = "Oliver Hamlet <git@ortham.net>"
-criteria = "safe-to-deploy"
-delta = "1.5.2 -> 1.5.3"
-aggregated-from = "https://raw.githubusercontent.com/loot/loot-condition-interpreter/refs/heads/master/supply-chain/audits.toml"
+version = "1.5.6"
+aggregated-from = "https://raw.githubusercontent.com/loot/loot/refs/heads/master/supply-chain/audits.toml"
 
 [[audits.loot.audits.proc-macro2]]
 who = "Oliver Hamlet <git@ortham.net>"
@@ -1113,6 +1107,18 @@ who = "Oliver Hamlet <git@ortham.net>"
 criteria = "safe-to-deploy"
 delta = "2.0.114 -> 2.0.117"
 aggregated-from = "https://raw.githubusercontent.com/loot/metadata-validator/refs/heads/master/supply-chain/audits.toml"
+
+[[audits.loot.audits.thiserror]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "2.0.21"
+aggregated-from = "https://raw.githubusercontent.com/loot/loot/refs/heads/master/supply-chain/audits.toml"
+
+[[audits.loot.audits.thiserror-impl]]
+who = "Oliver Hamlet <git@ortham.net>"
+criteria = "safe-to-deploy"
+version = "2.0.21"
+aggregated-from = "https://raw.githubusercontent.com/loot/loot/refs/heads/master/supply-chain/audits.toml"
 
 [[audits.mozilla.wildcard-audits.encoding_rs]]
 who = "Henri Sivonen <hsivonen@hsivonen.fi>"
