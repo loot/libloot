@@ -2,6 +2,27 @@
 Version History
 ***************
 
+0.29.9 - 2026-12-28
+===================
+
+Changed
+-------
+
+- ``Game::sort_plugins()`` now accepts plugin names of type ``&[S]`` where ``S: AsRef<str>``, instead of just ``&[&str]``.
+- ``Game::load_plugins()`` and ``Game::load_plugin_headers()`` now accepts paths of type ``&[P]`` where ``P: AsRef<Path> + Sync``, instead of just ``&[&Path]``.
+- libloot now opts out of the default features of its petgraph and saphyr dependencies.
+- Widened the accepted range of saphyr versions to include 0.3.x , 0.4.x and 0.5.x.
+- Widened the accepted range of windows-sys versions to include 0.101.x.
+- Updated Sphinx to v9.2.0.
+- Updated dependency versions in Cargo.lock (which sets the versions used by the
+  C++ wrapper):
+
+  - Updated crc32fast to v1.5.6.
+  - Updated libloadorder to v18.9.0.
+  - Updated saphyr to v0.5.0.
+  - Updated windows-result to v0.101.0.
+  - Updated windows-sys to v0.101.0.
+
 0.29.8 - 2026-11-27
 ===================
 

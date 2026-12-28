@@ -1,6 +1,6 @@
 {
   "name": "libloot-nodejs-linux-x64-gnu",
-  "version": "0.29.8",
+  "version": "0.29.9",
   "os": [
     "linux"
   ],
