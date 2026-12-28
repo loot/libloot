@@ -43,8 +43,8 @@ when = "2026-10-16"
 trusted-publisher = "github:rust-lang/libc"
 
 [[publisher.libloadorder]]
-version = "18.8.2"
-when = "2026-05-04"
+version = "18.9.0"
+when = "2026-12-28"
 trusted-publisher = "github:Ortham/libloadorder"
 
 [[publisher.loot-condition-interpreter]]

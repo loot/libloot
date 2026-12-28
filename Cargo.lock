@@ -530,9 +530,9 @@ dependencies = [
 
 [[package]]
 name = "libloadorder"
-version = "18.8.2"
+version = "18.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f954bf837e054963beea549a85e2161ead8c45cb5535ac8057e68d967daa9458"
+checksum = "b26860d3619e4f77ffa39033f50f80830793ff6b5aa7514462e3236563e26473"
 dependencies = [
  "dirs",
  "encoding_rs",
